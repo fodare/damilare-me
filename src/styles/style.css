@@ -1,8 +1,269 @@
-body{
+
+/* 
+    THEME VARIABLES
+*/
+:root {
+    color-scheme: light;
+
+    /* Theme colours */
+    --background: #ffffff;
+    --text: #000000;
+    --link: #009dff;
+    --surface: #f1f3f5;
+    --border: #dddddd;
+
+    /* Original colour palette */
+    --orange: #ff7e22;
+    --yellow: #fca62a;
+    --pink: #f57ad0;
+    --purple: #673ece;
+    --indigo: #5a43f1;
+    --indigo-dark: #4509cf;
+    --indigo-light: #969bf6;
+    --indigo-muted: #f1f2fd;
+}
+
+/* Dark theme */
+html.dark {
+    color-scheme: dark;
+    --background: #1c1e24;
+    --text: #ffffff;
+    --link: #ff9776;
+    --surface: #292c34;
+    --border: #424650;
+}
+
+/*
+    GLOBAL STYLING
+*/
+
+html {
+    background-color: var(--background);
+    color: var(--text);
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+body {
     margin: 0;
     font-family: 'Roboto Mono', monospace;
+
     position: relative;
     display: flex;
     flex-direction: column;
-    min-height:100vh;
+
+    min-height: 100vh;
+    padding: 1rem;
+
+    background-color: var(--background);
+    color: var(--text);
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Global text colours */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+li,
+label,
+strong,
+small {
+    color: var(--text);
+}
+
+
+/*
+   LINKS
+*/
+
+a {
+    color: var(--link);
+    transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+    color: var(--link);
+}
+
+/* 
+    HEADER STYLING 
+*/
+
+.header-text {
+    padding-top: 1.5rem;
+}
+
+.header-text a {
+    text-decoration: none;
+}
+
+
+/* 
+    NAVBAR STYLING
+*/
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 0.5rem 1.25rem;
+
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--link);
+}
+
+nav a:hover,
+nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+
+/*
+   6. THEME TOGGLE
+*/
+
+#themeToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 10px;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#themeToggle:hover {
+    background-color: var(--border);
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+#themeToggle:focus-visible {
+    outline: 1px solid var(--link);
+    outline-offset: 3px;
+}
+
+/* SVG icons */
+#themeToggle svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+}
+
+#themeToggle .sun {
+    fill: currentColor;
+}
+
+#themeToggle .moon {
+    fill: transparent;
+}
+
+/* Dark theme button */
+
+html.dark #themeToggle {
+    background-color: #292c34;
+    color: #ffffff;
+    border-color: #424650;
+}
+
+html.dark #themeToggle:hover {
+    background-color: #343944;
+    border-color: #626977;
+}
+
+/* Dark theme moon icon */
+html.dark #themeToggle .sun {
+    fill: transparent;
+}
+
+html.dark #themeToggle .moon {
+    fill: #ffffff;
+}
+
+
+/* 
+    MENU STYLING
+*/
+
+.menu {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+
+/* 
+    INPUT STYLING
+*/
+
+input,
+textarea,
+select {
+    background-color: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    font-family: inherit;
+}
+
+
+/* 
+    FOOTER STYLING 
+*/
+
+footer {
+    text-align: center;
+    bottom: 0;
+    margin-top: auto;
+}
+
+
+/* 
+    TEXT SELECTION
+*/
+::selection {
+    background-color: var(--link);
+    color: #ffffff;
+}
+
+/*
+    ACCESSIBILITY
+*/
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
