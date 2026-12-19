@@ -27,3 +27,7 @@ yarn-error.log*
 
 # VS code files
 *.vscode
+AGENTS.md
+
+# Local astro. files
+*.astro
