@@ -23,6 +23,10 @@
     --indigo-muted: #f1f2fd;
 }
 
+.theme-toggle{
+    margin-left: 1.5rem;
+}
+
 /* Dark theme */
 html.dark {
     color-scheme: dark;
@@ -40,7 +44,6 @@ html.dark {
 html {
     background-color: var(--background);
     color: var(--text);
-
     transition:
         background-color 0.25s ease,
         color 0.25s ease;
