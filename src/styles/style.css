@@ -167,7 +167,7 @@ a:focus-visible,
 }
 
 /*
-   6. THEME TOGGLE
+    THEME TOGGLE
 */
 
 #themeToggle {
@@ -296,4 +296,30 @@ footer {
         animation-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
+
+/*
+    Homepage styling
+*/
+.articles-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #444;
+}
+
+.articles-header a {
+    text-decoration: none;
+    background: transparent;
+    border: 1px solid #555;
+    border-radius: 7px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.articles-header a:hover{
+    border: dotted;
 }
