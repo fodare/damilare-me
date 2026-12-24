@@ -281,7 +281,7 @@ footer {
 }
 
 .post-div{
-    padding: 1rem;
+    padding: 1rem 1rem 1rem 0.5rem;
     border-radius: 10px;
 }
 
@@ -293,3 +293,32 @@ footer {
 .post-div:hover{
     background-color: var(--surface);
 }
+
+/* Blog-page styling */
+.blog-content{
+    margin: 0 auto;
+}
+
+.prose {
+    line-height: 1.8;
+  }
+
+/* Tags-page links */
+.blog-tag-wrapper{
+    padding: 1rem 1rem 1rem 0.5rem;
+    border-radius: 10px;
+}
+.blog-tag{
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 400
+  }
+
+.blog-tag:hover{
+    text-decoration: none;
+    color: var(--text);
+}
+
+.blog-tag-wrapper:hover{
+    background-color: var(--surface);
+  }
