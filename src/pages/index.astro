@@ -1,6 +1,45 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import BlogPost from "../components/BlogPost.astro";
 const pageTitle = "Home";
+const currentHour = new Date().getHours();
+let greetings = "";
+if (currentHour < 12) {
+  greetings = "Good morning";
+} else if (currentHour < 18) {
+  greetings = "Good afternoon";
+} else {
+  greetings = "Good evening";
+}
+const postCountLimit = 10;
 ---
 
-<BaseLayout pageTitle={pageTitle} />
+<BaseLayout pageTitle={pageTitle}>
+  <div class="page-content row">
+    <div class="col-12">
+      <h2>{greetings} 👋🏽, I'm Däre.</h2>
+      <p>
+        I'm a Senior Consultant | Integration Engineer, specialising in
+        connecting platforms, payment systems, billing systems and business
+        applications.
+      </p>
+      <p>
+        In my free time, I journal to share knowledge, practical how-tos and
+        insights on fintech, API integrations and the little technical
+        challenges that make systems work together.
+      </p>
+    </div>
+
+    <div class="col-12">
+      <div class="articles-header">
+        <h2>Articles</h2>
+        <a class="article-link" href="/blogs/">
+          View All
+        </a>
+      </div>
+      <div class="articles-list">
+        <BlogPost limit={postCountLimit} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
