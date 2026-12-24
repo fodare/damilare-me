@@ -8,7 +8,7 @@ const { pageTitle, post } = Astro.props;
     <header>
       <h1>{post.data.title}</h1>
       <p>
-        By {post.data.author}|{post.data.pubDate.toLocaleDateString()}
+        <span>{post.data.pubDate.toLocaleDateString()}</span>
       </p>
       {post.data.tags.map((tag: string) => (
         <a href={`/tags/${encodeURIComponent(tag)}/`}>{tag}</a>
