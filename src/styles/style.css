@@ -323,3 +323,17 @@ footer {
 .articles-header a:hover{
     border: dotted;
 }
+
+.post-div{
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.post-div a{
+    text-decoration: none;
+    color: var(--text)
+}
+
+.post-div:hover{
+    background-color: var(--surface);
+}
