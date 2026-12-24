@@ -1,17 +1,11 @@
-
-/* 
-    THEME VARIABLES
-*/
 :root {
     color-scheme: light;
-
     /* Theme colours */
     --background: #ffffff;
     --text: #000000;
     --link: #009dff;
     --surface: #f1f3f5;
     --border: #dddddd;
-
     /* Original colour palette */
     --orange: #ff7e22;
     --yellow: #fca62a;
@@ -58,10 +52,7 @@ html.dark {
     --border: #424650;
 }
 
-/*
-    GLOBAL STYLING
-*/
-
+/* GLOBAL STYLING */
 html {
     background-color: var(--background);
     color: var(--text);
@@ -72,59 +63,54 @@ html {
 
 body {
     margin: 0;
-    font-family: 'Roboto Mono', monospace;
-
+    font-family: 'Inter', sans-serif;
     position: relative;
     display: flex;
     flex-direction: column;
-
     min-height: 100vh;
     min-height: 100dvh;
     padding: 1rem;
-
     background-color: var(--background);
     color: var(--text);
-
     transition:
         background-color 0.25s ease,
         color 0.25s ease;
 }
-
-/* Global text colours */
 
 h1,
 h2,
 h3,
 h4,
 h5,
-h6,
-p,
-span,
-li,
-label,
-strong,
-small {
+h6 {
     color: var(--text);
+    font-family: 'Roboto Mono', monospace;
 }
 
+p,
+li,
+label,
+span,
+small {
+    color: var(--text);
+    line-height: 1.6;
+    font-weight: 400;
+}
 
-/*
-   LINKS
-*/
+strong {
+    font-weight: 600;
+}
 
 a {
     color: var(--link);
     transition: color 0.2s ease;
+    font-family: 'Inter', sans-serif;
 }
 
 a:hover,
 a:focus {
     color: var(--link);
 }
-
-/* 
-    HEADER STYLING 
-*/
 
 .header-text {
     padding-top: 1.5rem;
@@ -134,11 +120,7 @@ a:focus {
     text-decoration: none;
 }
 
-
-/* 
-    NAVBAR STYLING
-*/
-
+/*  NAVBAR STYLING */
 nav {
     display: flex;
     flex-wrap: wrap;
@@ -166,10 +148,7 @@ a:focus-visible,
     outline-offset: 3px;
 }
 
-/*
-    THEME TOGGLE
-*/
-
+/* THEME TOGGLE */
 #themeToggle {
     display: inline-flex;
     align-items: center;
@@ -216,7 +195,6 @@ a:focus-visible,
 }
 
 /* Dark theme button */
-
 html.dark #themeToggle {
     background-color: #292c34;
     color: #ffffff;
@@ -237,57 +215,37 @@ html.dark #themeToggle .moon {
     fill: #ffffff;
 }
 
-
-/* 
-    MENU STYLING
-*/
-
+/* MENU STYLING */
 .menu {
     background-color: var(--surface);
     color: var(--text);
     border-color: var(--border);
 }
 
-
-/* 
-    INPUT STYLING
-*/
-
+/*  INPUT STYLING */
 input,
 textarea,
 select {
     background-color: var(--surface);
     color: var(--text);
-
     border: 1px solid var(--border);
-
     font-family: inherit;
 }
 
-
-/* 
-    FOOTER STYLING 
-*/
-
+/* FOOTER STYLING */
 footer {
     text-align: center;
     margin-top: auto;
     padding-bottom: 1rem;
 }
 
-
-/* 
-    TEXT SELECTION
-*/
+/*  TEXT SELECTION */
 ::selection {
     background-color: var(--link);
     color: #ffffff;
 }
 
-/*
-    ACCESSIBILITY
-*/
-
+/* ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -298,9 +256,7 @@ footer {
     }
 }
 
-/*
-    Homepage styling
-*/
+/* Homepage styling */
 .articles-header{
     display: flex;
     justify-content: space-between;
