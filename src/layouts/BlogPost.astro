@@ -1,5 +1,5 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import BaseLayout from "./BaseLayout.astro";
 const { pageTitle, post } = Astro.props;
 ---
 
@@ -8,7 +8,14 @@ const { pageTitle, post } = Astro.props;
     <header>
       <h1>{post.data.title}</h1>
       <p>
-        <span>{post.data.pubDate.toLocaleDateString()}</span>
+        <time datetime={post.data.pubDate.toISOString()}>
+          {post.data.pubDate.toLocaleDateString("en-GB", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            timeZone: "UTC",
+          })}
+        </time>
       </p>
       <div class="blog-tags">
         {post.data.tags.map((tag: string) => (
