@@ -31,3 +31,6 @@ AGENTS.md
 
 # Local astro. files
 *.astro/
+
+# Local build files
+/dist
