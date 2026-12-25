@@ -369,3 +369,16 @@ footer {
   outline: 2px solid;
   outline-offset: 3px;
 }
+
+/* 404 Page Styling */
+.go-home-link{
+    text-decoration: none;
+}
+
+.go-home-link:hover{
+    text-decoration: underline;
+}
+
+.not-found-message{
+    padding-top: 2rem;
+}
