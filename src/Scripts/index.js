@@ -1,3 +1,10 @@
+const setGreeting = () => {
+    const greetingElement = document.getElementById("greeting");
+    if (!greetingElement) return;
+    const hour = new Date().getHours();
+    greetingElement.textContent = hour < 12 ? "Good morning 👋🏽, " : hour < 18 ? "Good afternoon 👋🏽, " : "Good evening 👋🏽, ";
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const themeToggle = document.getElementById("themeToggle");
 
@@ -17,4 +24,5 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     themeToggle?.addEventListener("click", handleToggleClick);
+    setGreeting();
 });

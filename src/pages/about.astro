@@ -3,4 +3,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 const pageTitle = "About Me";
 ---
 
-<BaseLayout pageTitle={pageTitle} />
+<BaseLayout pageTitle={pageTitle}>
+  <div class="page-content row">
+    <div class="col-12">
+      <h2>About Me</h2>
+      <p>
+        <span id="greeting"></span> I'm Däre, a senior consultant and
+        integration engineer. I specialise in connecting platforms, payment
+        systems, billing systems, and business applications, and in turning
+        complex multi-system problems into dependable solutions. This site is
+        where I share projects, technical how-tos, and practical lessons from
+        real integration work.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
