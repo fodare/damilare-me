@@ -101,6 +101,11 @@ strong {
     font-weight: 600;
 }
 
+.in-line-strong{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
 a {
     color: var(--link);
     transition: color 0.2s ease;
