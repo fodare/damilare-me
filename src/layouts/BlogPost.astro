@@ -1,0 +1,33 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+const { pageTitle, post } = Astro.props;
+---
+
+<BaseLayout pageTitle={pageTitle}>
+  <article class="blog-content">
+    <header>
+      <h1>{post.data.title}</h1>
+      <p>
+        <time datetime={post.data.pubDate.toISOString()}>
+          {post.data.pubDate.toLocaleDateString("en-GB", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            timeZone: "UTC",
+          })}
+        </time>
+      </p>
+      <div class="blog-tags">
+        {post.data.tags.map((tag: string) => (
+          <a class="blog-tag-btn" href={`/tags/${encodeURIComponent(tag)}/`}>
+            {tag}
+          </a>
+        ))}
+      </div>
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

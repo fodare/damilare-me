@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const pageTitle = "Not Found";
+---
+
+<BaseLayout pageTitle={pageTitle}>
+  <div class="page-content row">
+    <div class="col-12">
+      <h2>404</h2>
+      <p>Not found.</p>
+      <p class="not-found-message">
+        Looks like whatever was here was moved to another page.{" "}
+        <span>
+          <a class="go-home-link" href="/">
+            Go Home.
+          </a>
+        </span>
+      </p>
+    </div>
+  </div>
+</BaseLayout>
