@@ -1,6 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 const pageTitle = "About Me";
+interface Channel {
+  name: string;
+  url: string;
+  external?: boolean;
+}
+const contactChannels: Channel[] = [
+  {
+    name: "Linkedin",
+    url: "https://www.linkedin.com/in/damilare-ola",
+    external: true,
+  },
+];
 ---
 
 <BaseLayout pageTitle={pageTitle}>
@@ -15,6 +27,25 @@ const pageTitle = "About Me";
         where I share projects, technical how-tos, and practical lessons from
         real integration work.
       </p>
+    </div>
+    <div class="col-12">
+      <h2>Connect</h2>
+      <hr />
+      <p>You can always reach me via the channel(s) below.</p>
+      <ul>
+        {contactChannels.map((channel: Channel) => (
+          <li>
+            <a
+              href={channel.url}
+              {...(channel.external
+                ? { target: "_self", rel: "noopener noreferrer" }
+                : {})}
+            >
+              {channel.name}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </BaseLayout>
